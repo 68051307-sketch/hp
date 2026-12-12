@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keychron K2 Pro: a wireless 75% keyboard worth typing on</title>
+<meta name="description" content="A showcase of the Keychron K2 Pro wireless mechanical keyboard: specs, pros, cons, verdict and how to buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#0f172a; --slate-2:#1e293b; --slate-3:#334155; --muted:#94a3b8;
+  --white:#ffffff; --paper:#f8fafc; --orange:#f97316; --orange-d:#c2570c;
+  --radius:14px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--slate);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:5.5rem 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem}
+.lead{max-width:60ch;color:var(--slate-3);margin-bottom:2.5rem}
+.dark .lead{color:var(--muted)}
+.dark{background:var(--slate);color:var(--white)}
+.alt{background:var(--paper)}
+
+/* Navbar */
+nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--slate-2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;color:var(--white);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--orange)}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .15s}
+nav ul a:hover,nav ul a.active{color:var(--white)}
+nav ul a.active{box-shadow:0 2px 0 var(--orange);padding-bottom:4px}
+@media(max-width:760px){nav ul{gap:.9rem;overflow-x:auto;scrollbar-width:none}nav ul a{font-size:.82rem;white-space:nowrap}.brand{display:none}}
+
+/* Hero */
+#image{background:var(--slate);color:var(--white);padding:5rem 0 6rem;overflow:hidden}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{display:block;color:var(--orange)}
+.hero p{margin:1.4rem 0 2rem;color:var(--muted);max-width:42ch;font-size:1.1rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--orange);transition:transform .15s,background .15s}
+.btn.primary{background:var(--orange);color:var(--slate)}
+.btn.primary:hover{background:#fb923c;transform:translateY(-2px)}
+.btn.ghost{color:var(--white);border-color:var(--slate-3)}
+.btn.ghost:hover{border-color:var(--white)}
+
+/* CSS keyboard */
+.kb{background:var(--slate-2);border:1px solid var(--slate-3);border-radius:18px;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-3deg);animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) rotate(-3deg)}to{opacity:1;transform:rotate(-3deg)}}
+.kb .row{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin-bottom:5px}
+.kb .row:last-child{margin-bottom:0}
+.key{aspect-ratio:1;background:var(--slate);border-radius:5px;border-bottom:3px solid #0a1020;transition:transform .08s,background .15s}
+.key:hover{transform:translateY(2px);background:var(--slate-3)}
+.key.w15{grid-column:span 2;aspect-ratio:auto}
+.key.w3{grid-column:span 3;aspect-ratio:auto}
+.key.w6{grid-column:span 6;aspect-ratio:auto}
+.key.esc{background:var(--orange);border-bottom-color:var(--orange-d)}
+.key.esc:hover{background:#fb923c}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.kb{transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Details */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:var(--radius);overflow:hidden;margin-bottom:3rem}
+.specs div{background:var(--white);padding:1.2rem 1.3rem}
+.specs dt{font-size:.82rem;color:var(--slate-3);margin-bottom:.15rem}
+.specs dd{font-weight:600}
+.switch-box{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:start}
+.tabs{display:flex;gap:.5rem;margin:1rem 0}
+.tabs button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border-radius:999px;border:2px solid #cbd5e1;background:var(--white);cursor:pointer;transition:all .15s}
+.tabs button[aria-selected="true"]{background:var(--slate);color:var(--white);border-color:var(--slate)}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4em}
+#switch-panel{background:var(--slate);color:var(--white);border-radius:var(--radius);padding:1.6rem;min-height:170px;border-left:6px solid var(--orange)}
+#switch-panel h3{margin-bottom:.4rem}
+#switch-panel p{color:var(--muted)}
+#switch-panel .meta{margin-top:.9rem;font-size:.9rem;color:var(--white)}
+.feature-list{list-style:none;display:grid;gap:.8rem}
+.feature-list li{padding-left:1.4rem;position:relative}
+.feature-list li::before{content:"";position:absolute;left:0;top:.65em;width:.6rem;height:.6rem;border-radius:2px;background:var(--orange)}
+@media(max-width:760px){.switch-box{grid-template-columns:1fr}}
+
+/* Pros / cons */
+.points{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.point{padding:1.4rem;border-radius:var(--radius);background:var(--slate-2);border-top:4px solid var(--orange)}
+.point h3{margin-bottom:.4rem}
+.point p{color:var(--muted);font-size:.95rem}
+.alt .point{background:var(--white);border:1px solid #e2e8f0;border-top:4px solid var(--slate-3)}
+.alt .point p{color:var(--slate-3)}
+
+/* Review */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center;background:var(--slate);color:var(--white);border-radius:20px;padding:2.5rem}
+.score{font-size:4.5rem;font-weight:800;line-height:1;color:var(--orange);letter-spacing:-.04em}
+.score small{display:block;font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:.4rem}
+.verdict p{color:#cbd5e1;max-width:55ch}
+.bars{margin-top:1.2rem;display:grid;gap:.5rem;max-width:420px}
+.bar{display:grid;grid-template-columns:110px 1fr;gap:.8rem;align-items:center;font-size:.88rem}
+.bar i{display:block;height:8px;border-radius:99px;background:var(--slate-3);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--orange);border-radius:99px}
+@media(max-width:700px){.verdict{grid-template-columns:1fr;padding:1.8rem}}
+
+/* Buy */
+.buy-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem}
+.price-card{border:2px solid var(--slate);border-radius:var(--radius);padding:1.8rem}
+.price{font-size:3rem;font-weight:800;letter-spacing:-.03em}
+.price small{font-size:1rem;font-weight:500;color:var(--slate-3)}
+.price-card ul{list-style:none;margin:1rem 0 1.5rem;display:grid;gap:.4rem;color:var(--slate-3);font-size:.95rem}
+.note{font-size:.82rem;color:var(--slate-3);margin-top:.8rem}
+.steps{list-style:none;counter-reset:s;display:grid;gap:1.1rem}
+.steps li{counter-increment:s;padding-left:3rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--orange);color:var(--slate);font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--slate-3);font-size:.95rem}
+@media(max-width:800px){.buy-grid{grid-template-columns:1fr}}
+
+/* Contact */
+form{display:grid;gap:1rem;max-width:560px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:.35rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border-radius:10px;border:2px solid var(--slate-3);background:var(--slate-2);color:var(--white)}
+input:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:130px;resize:vertical}
+#form-msg{min-height:1.4rem;color:var(--orange);font-weight:600}
+.links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
+.links a{color:var(--muted);text-decoration:none;border-bottom:2px solid var(--slate-3);padding-bottom:2px}
+.links a:hover{color:var(--white);border-color:var(--orange)}
+footer-note{display:block}
+.fine{margin-top:3rem;font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#image">Keychron <b>K2 Pro</b></a>
+    <ul>
+      <li><a href="#image">Overview</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#pros">Pros</a></li>
+      <li><a href="#cons">Cons</a></li>
+      <li><a href="#review">Review</a></li>
+      <li><a href="#buy">Buy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<!-- 1. HERO -->
+<section id="image">
+  <div class="wrap hero">
+    <div>
+      <h1>Keychron <span>K2 Pro</span></h1>
+      <p>A compact 75% wireless mechanical keyboard with hot-swappable switches, QMK/VIA remapping and a battery that lasts weeks.</p>
+      <div class="btns">
+        <a class="btn primary" href="#buy">Get the K2 Pro</a>
+        <a class="btn ghost" href="#details">See the specs</a>
+      </div>
+    </div>
+    <div class="kb" role="img" aria-label="Stylised illustration of the K2 Pro keyboard with an orange Escape key">
+      <div class="row"><span class="key esc"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span></div>
+      <div class="row"><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span></div>
+      <div class="row"><span class="key w15"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span></div>
+      <div class="row"><span class="key w15"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key w15"></span><span class="key"></span></div>
+      <div class="row"><span class="key w3"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span></div>
+      <div class="row"><span class="key w15"></span><span class="key w15"></span><span class="key w15"></span><span class="key w6"></span><span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DETAILS -->
+<section id="details">
+  <div class="wrap">
+    <h2>Technical specs &amp; key features</h2>
+    <p class="lead">Everything you need to know before it lands on your desk.</p>
+    <dl class="specs">
+      <div><dt>Layout</dt><dd>75%, 84 keys</dd></div>
+      <div><dt>Connectivity</dt><dd>Bluetooth 5.1 (up to 3 devices) + USB-C wired</dd></div>
+      <div><dt>Switches</dt><dd>Hot-swappable, Gateron G Pro</dd></div>
+      <div><dt>Battery</dt><dd>4000 mAh</dd></div>
+      <div><dt>Software</dt><dd>QMK / VIA remapping</dd></div>
+      <div><dt>Compatibility</dt><dd>macOS, Windows, Linux</dd></div>
+    </dl>
+
+    <div class="switch-box">
+      <div>
+        <h2 style="font-size:1.5rem">Pick a switch feel</h2>
+        <p class="lead" style="margin-bottom:0">Choose a switch to see how it types. Because they are hot-swappable, you can change your mind later without soldering.</p>
+        <div class="tabs" role="tablist" aria-label="Switch types">
+          <button role="tab" aria-selected="true" data-sw="red"><span class="dot" style="background:#ef4444"></span>Red</button>
+          <button role="tab" aria-selected="false" data-sw="brown"><span class="dot" style="background:#92643a"></span>Brown</button>
+          <button role="tab" aria-selected="false" data-sw="blue"><span class="dot" style="background:#3b82f6"></span>Blue</button>
+        </div>
+        <div id="switch-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <ul class="feature-list">
+        <li><b>Double-gasket mount</b> for a softer, less hollow typing sound.</li>
+        <li><b>South-facing RGB</b> backlight that works with standard keycaps.</li>
+        <li><b>Mac and Windows</b> keycaps included, with a hardware toggle.</li>
+        <li><b>Plastic or aluminum frame</b>, depending on the version you choose.</li>
+        <li><b>Battery that lasts</b>: weeks of use with the backlight off.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROS -->
+<section id="pros" class="dark">
+  <div class="wrap">
+    <h2>Key advantages</h2>
+    <p class="lead">What the K2 Pro does better than most keyboards in its price range.</p>
+    <div class="points">
+      <div class="point"><h3>Hot-swappable</h3><p>Change switches in seconds with a puller. No soldering and no new keyboard.</p></div>
+      <div class="point"><h3>Fully remappable</h3><p>QMK/VIA lets you rebind keys, build layers and record macros in the browser.</p></div>
+      <div class="point"><h3>Great typing sound</h3><p>The gasket mount and sound-dampening foam give a rounder, deeper sound than budget boards.</p></div>
+      <div class="point"><h3>Compact but complete</h3><p>You keep the arrow keys and function row, and save desk space.</p></div>
+      <div class="point"><h3>Multi-device</h3><p>Pair three devices and switch with a key press. Or plug in USB-C.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONS -->
+<section id="cons" class="alt">
+  <div class="wrap">
+    <h2>Honest drawbacks</h2>
+    <p class="lead">No keyboard fits everyone. Here is what might not suit you.</p>
+    <div class="points">
+      <div class="point"><h3>No numpad</h3><p>The 75% layout is compact. If you enter lots of numbers, you will miss it.</p></div>
+      <div class="point"><h3>Tight key cluster</h3><p>The arrow keys and navigation column sit close together and take a few days to get used to.</p></div>
+      <div class="point"><h3>RGB costs battery</h3><p>Leaving the backlight on drains the battery much faster than typing without it.</p></div>
+      <div class="point"><h3>Weighty</h3><p>Especially the aluminum version. It is a desk keyboard, not a travel one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. REVIEW -->
+<section id="review">
+  <div class="wrap">
+    <h2>Our verdict</h2>
+    <p class="lead">A sample editorial score for this workshop. Replace it with your own after you test the keyboard.</p>
+    <div class="verdict">
+      <div class="score">4.5<small>out of 5</small></div>
+      <div>
+        <p>The K2 Pro is the rare keyboard that is good out of the box and still gives you room to customise. It suits students, programmers and writers who want a quiet-ish, wireless board without paying enthusiast prices.</p>
+        <div class="bars">
+          <div class="bar"><span>Typing feel</span><i style="--v:92%"></i></div>
+          <div class="bar"><span>Build</span><i style="--v:88%"></i></div>
+          <div class="bar"><span>Battery</span><i style="--v:85%"></i></div>
+          <div class="bar"><span>Value</span><i style="--v:90%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BUY -->
+<section id="buy" class="alt">
+  <div class="wrap">
+    <h2>Pricing &amp; where to buy</h2>
+    <p class="lead">Buy from the official store for the full range of versions, or from a trusted retailer.</p>
+    <div class="buy-grid">
+      <div class="price-card">
+        <div class="price">from ~$99 <small>USD</small></div>
+        <ul>
+          <li>Plastic frame: lowest price</li>
+          <li>Aluminum frame: higher price</li>
+          <li>RGB or white backlight options</li>
+          <li>Prices vary by region and version</li>
+        </ul>
+        <a class="btn primary" href="https://www.keychron.com" target="_blank" rel="noopener">Visit Keychron store</a>
+        <p class="note">Check the store for today's price. It changes with sales and shipping.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Choose your version</b><span>Pick the frame (plastic or aluminum), backlight (RGB or white) and switch type.</span></li>
+        <li><b>Check the layout</b><span>Make sure it is the ANSI or ISO layout that matches your language.</span></li>
+        <li><b>Add to cart and pay</b><span>Enter your shipping address and pick a payment method.</span></li>
+        <li><b>Wait for delivery</b><span>You will get a tracking email once the keyboard ships.</span></li>
+        <li><b>Pair and type</b><span>Turn it on, hold Fn + 1 for three seconds, then pair over Bluetooth.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CONTACT (final section) -->
+<section id="contact" class="dark">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">Questions about the page or the workshop? Send a message.</p>
+    <form id="contact-form" novalidate>
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn primary" type="submit" style="cursor:pointer;font:inherit;font-weight:600">Send message</button>
+      <p id="form-msg" role="status"></p>
+    </form>
+    <div class="links">
+      <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:you@example.com">you@example.com</a>
+    </div>
+    <p class="fine">Built for a web development workshop. Not affiliated with Keychron. Specs and prices may change, so confirm on the official site.</p>
+  </div>
+</section>
+</main>
+
+<script>
+// Switch preview
+const switches = {
+  red:   {name:'Gateron G Pro Red',   type:'Linear',   force:'about 45 g', text:'Smooth and quiet, with no bump. A good pick for fast typing and gaming.'},
+  brown: {name:'Gateron G Pro Brown', type:'Tactile',  force:'about 55 g', text:'A light bump tells you the key has registered. The all-round choice for typing and coding.'},
+  blue:  {name:'Gateron G Pro Blue',  type:'Clicky',   force:'about 60 g', text:'A sharp bump and an audible click. Satisfying, but loud in shared spaces.'}
+};
+const panel = document.getElementById('switch-panel');
+const tabs = document.querySelectorAll('.tabs button');
+function showSwitch(key){
+  const s = switches[key];
+  panel.innerHTML = '<h3></h3><p></p><p class="meta"></p>';
+  panel.querySelector('h3').textContent = s.name;
+  panel.querySelectorAll('p')[0].textContent = s.text;
+  panel.querySelector('.meta').textContent = s.type + ' · ' + s.force + ' actuation force';
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.sw === key));
+}
+tabs.forEach(b => b.addEventListener('click', () => showSwitch(b.dataset.sw)));
+showSwitch('red');
+
+// Highlight the current section in the navbar
+const links = document.querySelectorAll('nav ul a');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+
+// Contact form (static site: opens the visitor's email app)
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('form-msg');
+  if (!f.name.value.trim() || !f.email.validity.valid || !f.message.value.trim()) {
+    msg.textContent = 'Please fill in your name, a valid email and a message.';
+    return;
+  }
+  const body = encodeURIComponent(f.message.value + '\n\nFrom: ' + f.name.value + ' (' + f.email.value + ')');
+  window.location.href = 'mailto:you@example.com?subject=' + encodeURIComponent('K2 Pro page message') + '&body=' + body;
+  msg.textContent = 'Opening your email app…';
+});
+</script>
+</body>
+</html>
